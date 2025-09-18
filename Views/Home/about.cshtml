@@ -1,0 +1,68 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>SV - ngắn</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 18px
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-top: 8px
+        }</style>
+</head>
+<body>
+    <h3>Thông tin sinh viên</h3>
+
+    <label>
+        Họ và tên
+        <input id="name" value="Nguyễn Văn A">
+    </label>
+
+    <label>
+        Mã SV
+        <input id="id" value="PH21001">
+    </label>
+
+    <label>
+        Lớp
+        <input id="class" value="CTK42">
+    </label>
+
+    <label>
+        Email
+        <input id="email" value="nguyenvana@example.com">
+    </label>
+
+    <p style="margin-top:10px">
+        <button id="show">Hiển thị</button>
+    </p>
+
+    <hr>
+
+    <div id="preview">
+        <strong id="pname">Nguyễn Văn A</strong><br>
+        <span id="pid">PH21001</span> — <span id="pclass">CTK42</span><br>
+        <small id="pemail">nguyenvana@example.com</small>
+    </div>
+
+    <script>
+        const g = id => document.getElementById(id);
+        g('show').addEventListener('click', ()=>{
+          g('pname').textContent = g('name').value || '—';
+          g('pid').textContent   = g('id').value   || '—';
+          g('pclass').textContent= g('class').value|| '—';
+          g('pemail').textContent= g('email').value|| '—';
+        });
+    </script>
+</body>
+</html>
